@@ -1,0 +1,14 @@
+def main():
+    a1 = []
+    try:
+        count = 0
+        while count < 5:
+            x = input("Enter Name: ")
+            a1.append(x)
+            count += 1
+        print(a1)
+    except NameError:
+        print("Invalid name input. Go back and fix code")
+
+if __name__ == "__main__":
+    main()
