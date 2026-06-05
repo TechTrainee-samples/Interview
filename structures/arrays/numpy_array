@@ -1,0 +1,12 @@
+import numpy as np
+import array
+
+def main():
+    try:
+        temp = np.array([25,95,48,72,84,36])
+        print(temp)
+    except ValueError:
+        print("The temperature value is invalid. Double check input.")
+
+if __name__ == "__main__":
+    main()
