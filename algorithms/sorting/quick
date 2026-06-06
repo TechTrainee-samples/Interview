@@ -1,0 +1,24 @@
+import array as arr
+
+def quicksort(sort):
+
+    if len(sort) <= 1:
+        return sort
+    
+    split = sort[len(sort) // 2]
+    left = [x for x in sort if x < split]
+    middle = [x for x in sort if x == split]
+    right = [x for x in sort if x > split]
+
+    return quicksort(left) + middle + quicksort(right)
+
+def main():
+    num = arr.array('i',[5,5,4,12,9,18,45,2])
+    final_sort = quicksort(num)
+    print(final_sort)
+    return final_sort
+
+if __name__ == "__main__":
+    main()
+
+
