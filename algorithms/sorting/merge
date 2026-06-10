@@ -1,0 +1,40 @@
+def sort(arr):
+    size = len(arr)
+    if size <= 1:
+        return arr
+    
+    middle = size // 2
+    left = arr[:middle]
+    right = arr[middle:]
+
+    left_half = sort(left)
+    right_half = sort(right)
+
+    return merge(left_half, right_half)
+
+def merge(left,right):
+    result = []
+    idxL = 0
+    idxR = 0
+
+    left_size = len(left)
+    right_size = len(right)
+
+    while idxL < left_size and idxR < right_size:
+        if left[idxL] <= right[idxR]:
+            result.append(left[idxL])
+            idxL += 1
+        else:
+            result.append(right[idxR])
+            idxR += 1
+    result.extend(left[idxL:])
+    result.extend(right[idxR:])
+
+    return result
+
+
+arr = [11, 31, 7, 41, 101, 56]
+print("Input Array: \n")
+print(arr)
+final_sort = sort(arr)
+print(final_sort)
