@@ -1,0 +1,40 @@
+class HashTable:
+    def __init__(self, size):
+        self.size = size
+        self.table = [[] for _ in range(size)]
+    
+    def __hash_function(self, key):
+        return hash(key) % self.size
+    
+    def insert(self, key, value):
+        idx = self.__hash_function(key)
+        for pair in self.table[idx]:
+            if pair[0] == key:
+                pair[1] = value
+                return
+        self.table[idx].append([key, value])
+    
+    def get(self, key):
+        idx = self.__hash_function(key)
+        for pair in self.table[idx]:
+            if pair[0] == key:
+                return pair[1]
+        raise KeyError(f'Key {key} not found')
+    
+    def delete(self, key):
+        idx = self.__hash_function(key)
+        for i, pair in enumerate(self.table[idx]):
+            if pair[0] == key:
+                del self.table[idx][i]
+                return
+        raise KeyError(f'key {key} not found')
+    
+hash_table = HashTable(10)
+hash_table.insert('apple', 5)
+hash_table.insert('banana', 7)
+hash_table.insert('cherry', 10)
+
+print(hash_table.get('cherry'))
+
+hash_table.delete('banana')
+print(hash_table.get('banana'))
